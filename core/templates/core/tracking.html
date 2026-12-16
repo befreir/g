@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track shipment {{ shipment.number|default:tracking_number }} | Global Express Flight</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{--ink:#0d1b3d;--blue:#1740b0;--sun:#ffc61a;--mist:#eef1f7}
+    body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);background:var(--mist)}
+    .brand{font-weight:800;letter-spacing:-.01em}
+    .tracking-card{background:#fff;border:1px solid #dfe4ef;border-radius:18px;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 10px 30px rgba(23,64,176,.08)}
+    .status-banner{padding:1rem 1.1rem;border-radius:14px;border-left:5px solid var(--blue);background:#eff4ff}
+    .status-banner p{color:#44516c;font-size:.95rem}
+    .status-kicker{display:block;color:#52617d;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+    .status-hold{border-color:#b45309;background:#fff7ed}
+    .status-hold .status-kicker{color:#9a3412}
+    .status-delivered{border-color:#16804a;background:#edfaf2}
+    .status-delivered .status-kicker{color:#146c43}
+    .status-out{border-color:var(--blue)}
+    .status-collected{border-color:#7c3aed;background:#f6f1ff}
+    .status-collected .status-kicker{color:#6d28d9}
+    .status-action{display:inline-block;margin-top:.7rem;font-weight:700;color:#9a3412}
+    .shipment-reference{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;margin-top:1.25rem;font-size:.95rem}
+    .detail-label{color:#66718a;font-size:.82rem}
+    .shipment-reference .detail-label{grid-column:1}
+    .shipment-reference strong,.shipment-reference time{grid-column:1/-1}
+    .progress-heading{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+    .progress-heading span{font-size:.8rem;color:#596780}
+    .shipment-progress{list-style:none;padding:0;margin:1rem 0 0}
+    .shipment-progress li{position:relative;display:flex;align-items:center;gap:.7rem;min-height:2.5rem;color:#778198;font-size:.9rem}
+    .shipment-progress li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;width:2px;height:calc(100% - 8px);background:#dce1eb}
+    .shipment-progress li.is-complete{color:var(--ink);font-weight:600}
+    .shipment-progress li.is-complete:not(:last-child)::after{background:#68a3fa}
+    .progress-dot{width:20px;height:20px;flex:0 0 20px;border:2px solid #c7cedb;border-radius:50%;background:#fff;z-index:1}
+    .is-complete .progress-dot{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
+    .is-current .progress-dot{box-shadow:0 0 0 4px #dce8ff,inset 0 0 0 4px #fff}
+    .hold-progress{margin-top:1.5rem;padding:1rem;background:#fff7ed;border-radius:12px;color:#713f12;font-size:.9rem}
+    #live-map{height:min(72vh,760px);min-height:420px;border-radius:18px;background:var(--mist);z-index:0;border:1px solid #dfe4ef}
+    .map-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#596780;margin-top:.65rem}
+    .map-legend span{display:inline-flex;align-items:center;gap:.4rem}
+    .legend-dot{width:10px;height:10px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+    .legend-destination{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+    .courier-marker{display:grid;place-items:center;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--sun);box-shadow:0 2px 8px rgba(13,27,61,.45)}
+    .courier-marker svg{width:28px;height:28px}
+  </style>
+</head>
+<body>
+  <nav class="navbar bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand brand" href="{% url 'home' %}">Global Express Flight</a>
+      <a class="btn btn-outline-primary btn-sm" href="{% url 'home' %}">Back to home</a>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <div class="mb-4">
+      <p class="text-uppercase small fw-bold text-secondary mb-1">Shipment {{ shipment.number|default:tracking_number }}</p>
+      <h1 class="h2 mb-0">Track your international shipment</h1>
+    </div>
+    <div class="row g-4 align-items-start">
+      <aside class="col-lg-4">
+        <div class="tracking-card">
+          <div id="track-result" aria-live="polite">
+            {% include "core/result.html" %}
+          </div>
+        </div>
+      </aside>
+      <section class="col-lg-8" aria-labelledby="map-heading">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-baseline gap-1 mb-2">
+          <h2 class="h4 mb-0" id="map-heading">
+            {% if shipment.status == "out" %}Courier location
+            {% elif shipment.status == "delivered" %}Delivery destination
+            {% elif shipment.status == "hold" %}Shipment location
+            {% else %}Delivery map{% endif %}
+          </h2>
+          <p class="small text-secondary mb-0" id="map-status" aria-live="polite">Loading map…</p>
+        </div>
+        <div id="live-map" role="region" aria-label="Shipment delivery map"></div>
+        <div class="map-legend" aria-label="Map legend">
+          {% if shipment.status == "out" %}<span><i class="legend-dot" aria-hidden="true"></i> Courier vehicle</span>{% endif %}
+          {% if shipment.delivery_latitude is not None and shipment.delivery_longitude is not None %}<span><i class="legend-destination" aria-hidden="true"></i> Delivery destination</span>{% endif %}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    if (window.L) {
+      var map = L.map('live-map', { scrollWheelZoom: false }).setView([20, 0], 2);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+      var shipmentLayers = L.layerGroup().addTo(map);
+      var courierMarker = null;
+      var mapHasShipment = false;
+      var mapStatus = document.getElementById('map-status');
+      var courierIcon = L.divIcon({
+        className: '',
+        html: '<span class="courier-marker" aria-label="Courier vehicle"><svg viewBox="0 0 32 32" role="img" aria-hidden="true"><path fill="#0d1b3d" d="M3 7h16v14H3zM19 12h6l5 5v4H19z"/><path fill="#fff" d="M21 14v4h6l-3-4z"/><circle cx="9" cy="23" r="3" fill="#0d1b3d"/><circle cx="25" cy="23" r="3" fill="#0d1b3d"/><circle cx="9" cy="23" r="1.2" fill="#fff"/><circle cx="25" cy="23" r="1.2" fill="#fff"/></svg></span>',
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
+      });
+
+      function readCoordinates(element) {
+        if (!element) return null;
+        var latitude = Number(element.dataset.lat);
+        var longitude = Number(element.dataset.lng);
+        if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+            !Number.isFinite(longitude) || longitude < -180 || longitude > 180) return null;
+        return [latitude, longitude];
+      }
+
+      function updateShipmentMap() {
+        var result = document.getElementById('track-result');
+        var shipment = result.querySelector('[data-shipment="true"]');
+        shipmentLayers.clearLayers();
+
+        if (!shipment) {
+          if (courierMarker) {
+            map.removeLayer(courierMarker);
+            courierMarker = null;
+          }
+          mapStatus.textContent = 'No shipment location available.';
+          return;
+        }
+
+        var positionElement = shipment.querySelector('#position');
+        var position = readCoordinates(positionElement);
+        var deliveryElement = shipment.querySelector('#delivery-location');
+        var delivery = readCoordinates(deliveryElement);
+        var points = [];
+
+        if (position) {
+          if (!courierMarker) {
+            courierMarker = L.marker(position, {
+              icon: courierIcon,
+              title: 'Courier vehicle'
+            }).addTo(map).bindTooltip('Courier vehicle');
+          } else {
+            courierMarker.setLatLng(position);
+          }
+          points.push(position);
+        } else if (courierMarker) {
+          map.removeLayer(courierMarker);
+          courierMarker = null;
+        }
+
+        if (delivery) {
+          L.marker(delivery).bindTooltip(deliveryElement.dataset.label).addTo(shipmentLayers);
+          points.push(delivery);
+        }
+        if (position && delivery) {
+          L.polyline([position, delivery], {
+            color: '#1740b0',
+            weight: 5,
+            dashArray: '10 8'
+          }).addTo(shipmentLayers);
+        }
+
+        if (!mapHasShipment && points.length) {
+          map.setView(position || delivery, 15);
+        } else if (position) {
+          map.panInside(position, { padding: [40, 40] });
+        } else if (!mapHasShipment && delivery) {
+          map.setView(delivery, 15);
+        }
+        mapHasShipment = points.length > 0;
+        var status = shipment.dataset.status;
+        if (status === 'hold') {
+          mapStatus.textContent = delivery
+            ? 'Shipment on hold · destination shown'
+            : 'Shipment on hold · no map coordinates available';
+        } else if (status === 'delivered') {
+          mapStatus.textContent = delivery
+            ? 'Delivered · destination shown'
+            : 'Delivered · no destination coordinates available';
+        } else if (position && delivery) {
+          mapStatus.textContent = 'Courier and delivery destination · straight-line guide';
+        } else if (position) {
+          mapStatus.textContent = 'Courier’s latest reported location';
+        } else if (delivery) {
+          mapStatus.textContent = status === 'out'
+            ? 'Waiting for the courier’s first location update · destination shown'
+            : 'Destination shown · courier tracking starts when out for delivery';
+        } else {
+          mapStatus.textContent = status === 'out'
+            ? 'Waiting for courier coordinates'
+            : 'No map coordinates available yet.';
+        }
+      }
+
+      document.body.addEventListener('htmx:afterSettle', updateShipmentMap);
+      updateShipmentMap();
+    } else {
+      document.getElementById('map-status').textContent = 'The map could not load. Check your connection and reload.';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Express Flight | International Courier &amp; Parcel Delivery</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNzQwYjAiLz48cGF0aCBkPSJNMTIgMjlMNTQgMTIgNDIgNTIgMzEgNDB6IiBmaWxsPSIjZmZjNjFhIi8+PHBhdGggZD0iTTMxIDQwTDU0IDEyIDI0IDM0IDI2IDUweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik05IDQzaDExTTEzIDUxaDkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+    :root{--ink:#0d1b3d;--blue:#1740b0;--sun:#ffc61a;--mist:#eef1f7}
+    body{font-family:Archivo,system-ui,sans-serif;color:var(--ink)}
+    h1,h2,.brand{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+    h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02}
+    section{padding:4.5rem 0;scroll-margin-top:4rem}
+    .hero,footer{background:var(--blue);color:#fff}
+    .btn-sun{background:var(--sun);border:0;color:var(--ink);font-weight:700}
+    .btn-sun:hover,.btn-sun:focus-visible{background:#ffd75c;color:var(--ink)}
+    .label{background:#fff;color:var(--ink);border-radius:6px;padding:1.5rem;border-top:14px solid var(--sun)}
+    .bars{height:42px;margin-top:1.25rem;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,#fff 3px 5px,var(--ink) 5px 6px,#fff 6px 11px,var(--ink) 11px 16px,#fff 16px 19px)}
+    .service{border-top:3px solid var(--ink);padding:1.25rem 0;display:grid;gap:.5rem}
+    @media(min-width:768px){.service{grid-template-columns:1fr 2fr auto;align-items:center}}
+    .steps{list-style:none;padding:0;margin:1rem 0 0}
+    .steps li{border-left:4px solid #cfd6e6;padding:0 0 1rem 1rem;color:#5b6580}
+    .steps li.done{border-color:var(--blue);color:var(--ink)}
+    .quote{background:var(--mist)}
+    html{scroll-behavior:smooth}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    body{font-size:1.05rem}
+    .hero{background:radial-gradient(circle at 85% 0,#2c5ee0,var(--blue) 55%,#102d80)}
+    .btn{border-radius:999px;padding-inline:1.2rem}
+    .input-group .btn{border-radius:0 999px 999px 0}
+    .label{border-radius:18px;box-shadow:0 24px 50px rgba(5,15,55,.35)}
+    .service{border-top:1px solid #cfd6e6;padding:1.75rem 0}
+    .tile{background:#fff;border-radius:18px;padding:1.75rem;height:100%;box-shadow:0 10px 30px rgba(23,64,176,.1)}
+    .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);font-weight:800;margin-bottom:1rem}
+    .nav-pills{--bs-nav-pills-link-active-bg:var(--blue)}
+    .nav-pills .nav-link{border-radius:999px;font-weight:700}
+    .eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#63708b}
+    .feature-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e8edff;color:var(--blue);font-size:1.35rem;font-weight:800;margin-bottom:1rem}
+    .hero-points{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;padding:0;margin:1.5rem 0 0;list-style:none}
+    .hero-points li::before{content:"✓";font-weight:800;color:var(--sun);margin-right:.5rem}
+    .contact-panel{background:var(--blue);color:#fff;border-radius:24px;padding:clamp(1.5rem,4vw,3rem)}
+    details summary{cursor:pointer}
+    details[open] summary{color:var(--blue)}
+    .hero-photo{display:block;width:100%;height:clamp(230px,34vw,390px);object-fit:cover;object-position:center 56%;border-radius:22px;box-shadow:0 20px 50px rgba(5,15,55,.28)}
+    .service-photo{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:1.25rem}
+    .photo-note{font-size:.8rem;color:#6b7488;margin-top:.6rem}
+    .photo-credit{display:block;margin:-.9rem 0 1rem;color:#737d91;font-size:.72rem}
+    .photo-credit a{color:inherit}
+</style>
+
+</head>
+<body data-tracking-page="{{ tracking_submitted|yesno:'true,false' }}">
+
+<nav class="navbar sticky-top bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand brand" href="{% url 'home' %}"><svg viewBox="0 0 64 64" width="36" height="36" class="me-2 align-middle" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1740b0"/><path d="M12 29L54 12 42 52 31 40z" fill="#ffc61a"/><path d="M31 40L54 12 24 34 26 50z" fill="#fff"/><path d="M9 43h11M13 51h9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Global Express Flight</a>
+    <div class="d-flex gap-3 align-items-center">
+      <a class="link-dark small" href="{% url 'home' %}#services">Services</a>
+      <a class="link-dark small" href="{% url 'home' %}#how-it-works">How it works</a>
+      <a class="link-dark small d-none d-md-inline" href="{% url 'home' %}#faq">FAQ</a>
+      <a class="btn btn-sun btn-sm" href="{% url 'home' %}#quote" onclick="if(document.getElementById('t-rates')) bootstrap.Tab.getOrCreateInstance(document.getElementById('t-rates')).show()">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero py-5">
+  <div class="container py-lg-4">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7">
+        <p class="eyebrow text-white-50 mb-3">International courier service for people and businesses</p>
+        <h1>Your world, delivered.</h1>
+        <p class="lead mt-3 col-lg-10">Send documents and parcels across borders with international courier options, collection coordination, and shipment tracking from dispatch to delivery.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-sun" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-rates')).show()">Plan an international shipment</a>
+          <a class="btn btn-outline-light" href="#services">Explore shipping options</a>
+        </div>
+        <ul class="hero-points"><li>Cross-border parcel delivery</li><li>Collection and delivery coordination</li><li>Shipment status updates</li></ul>
+        <img class="hero-photo mt-4" src="{% static 'core/images/courier-on-route.jpg' %}" width="1400" height="2100" fetchpriority="high" decoding="async" alt="Courier loading parcels into a delivery van">
+        <p class="photo-note text-white-50">Representative stock photography, not a depiction of our fleet. Photo by <a class="link-light" href="https://unsplash.com/@kazem_hu" target="_blank" rel="noopener noreferrer">KAZEM HUSSEIN</a>.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="label" id="quote">
+          <ul class="nav nav-pills nav-justified mb-3" role="tablist"><li class="nav-item" role="presentation"><button type="button" class="nav-link active" id="t-track" data-bs-toggle="pill" data-bs-target="#p-track" role="tab">Track</button></li><li class="nav-item" role="presentation"><button type="button" class="nav-link" id="t-rates" data-bs-toggle="pill" data-bs-target="#p-rates" role="tab">Rates</button></li><li class="nav-item" role="presentation"><button type="button" class="nav-link" id="t-pickup" data-bs-toggle="pill" data-bs-target="#p-pickup" role="tab">Pickup</button></li></ul><div class="tab-content"><div class="tab-pane show active" id="p-track" role="tabpanel">                              <form id="track-form" method="post" action="{% url 'track' %}">
+            {% csrf_token %}
+            <label for="tracking" class="form-label fw-bold fs-5">Track your shipment</label>
+            <div class="input-group">
+              <input id="tracking" name="number" class="form-control" placeholder="e.g. GE7K2M9PQR" maxlength="10" value="{{ form.number.value|default:'' }}" required>
+              <button class="btn btn-sun">Track</button>
+            </div>
+            {% if form.number.errors %}<div class="text-danger mt-2" role="alert">{{ form.number.errors }}</div>{% endif %}
+          </form>
+          <div id="track-result" aria-live="polite">{% if tracking_submitted %}{% include "core/result.html" %}{% endif %}</div>
+          </div><div class="tab-pane" id="p-rates" role="tabpanel">
+          <h2 class="h5">Get an international shipping quote</h2>
+          <p>Tell us the origin and destination countries, parcel size, and when it needs to arrive. We’ll confirm route availability, service options, and pricing.</p>
+          <a class="btn btn-sun" href="mailto:hello@example.com?subject=International%20shipping%20quote">Email us for a quote</a>
+          <p class="small text-secondary mt-3 mb-0">Prices and availability depend on the route, shipment details, and service requested.</p>
+          </div><div class="tab-pane" id="p-pickup" role="tabpanel">
+          <h2 class="h5">Arrange an international collection</h2>
+          <p>Send us your collection address, destination country, preferred time, and a contact number so we can confirm the next step.</p>
+          <a class="btn btn-sun" href="mailto:hello@example.com?subject=Pickup%20request">Email a pickup request</a>
+          <p class="small text-secondary mt-3 mb-0">A pickup is confirmed only after our team replies.</p>
+          </div></div><div class="bars" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="container">
+    <p class="eyebrow">International shipping options</p>
+    <h2 class="mb-3">A route for every shipment.</h2>
+    <p class="col-lg-8 text-secondary mb-4">From important documents to business parcels, share your origin, destination, and timing. We’ll help confirm the available service for your route.</p>
+    <div class="row g-4">
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/parcel-delivery.jpg' %}" width="900" height="1125" loading="lazy" decoding="async" alt="A parcel being handed from courier to recipient"><small class="photo-credit">Photo by <a href="https://unsplash.com/@rosebox" target="_blank" rel="noopener noreferrer">RoseBox</a></small><span class="feature-icon" aria-hidden="true">↗</span><h3 class="h4">International parcels</h3><p class="mb-0">Send personal packages across borders. Share the destination and shipment details so we can confirm the options for your route.</p></article></div>
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/cargo-ship.jpg' %}" width="1400" height="933" loading="lazy" decoding="async" alt="A cargo ship loaded with containers at an international port"><small class="photo-credit">Representative stock photography via <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</small><span class="feature-icon" aria-hidden="true">→</span><h3 class="h4">Global shipping</h3><p class="mb-0">We’ll discuss suitable shipping options for your destination, shipment size, and preferred timing.</p></article></div>
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/courier-handoff.jpg' %}" width="900" height="1350" loading="lazy" decoding="async" alt="A courier carrying parcels along a city street"><small class="photo-credit">Photo by <a href="https://unsplash.com/@handywicaksono" target="_blank" rel="noopener noreferrer">Handy Wicaksono</a></small><span class="feature-icon" aria-hidden="true">↻</span><h3 class="h4">Business deliveries</h3><p class="mb-0">Discuss recurring shipments, collection patterns, and delivery needs for your team or customers.</p></article></div>
+    </div>
+    <a class="btn btn-outline-primary mt-4" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-rates')).show()">Ask about international shipping</a>
+  </div>
+</section>
+
+<section style="background:var(--mist)" id="how-it-works"><div class="container"><p class="eyebrow">A clear process</p><h2 class="mb-3">From request to delivery.</h2><p class="col-lg-8 text-secondary mb-4">Here’s what to expect when arranging an international shipment with Global Express Flight.</p><div class="row g-4">
+  <div class="col-md-4"><article class="tile"><span class="num">1</span><h3 class="h5">Share the route</h3><p class="mb-0">Tell us what you’re sending, its origin and destination countries, and your preferred timing. We’ll confirm availability and pricing.</p></article></div>
+  <div class="col-md-4"><article class="tile"><span class="num">2</span><h3 class="h5">Prepare your shipment</h3><p class="mb-0">Pack it securely and provide accurate shipment details. We’ll advise on the information needed for your confirmed route.</p></article></div>
+  <div class="col-md-4"><article class="tile"><span class="num">3</span><h3 class="h5">Follow its progress</h3><p class="mb-0">Use your tracking number to check shipment status. Courier map updates appear when location coordinates are available.</p></article></div>
+</div></div></section>
+
+<section id="tracking-info"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-6"><p class="eyebrow">Shipment visibility</p><h2>Know where things stand.</h2><p class="text-secondary">Follow your shipment from collection through the delivery network to its destination. When a courier location is available, the tracking page places it on the map alongside the destination.</p><p class="text-secondary mb-4">Location refreshes show the latest coordinates recorded for that shipment; they don’t predict movement between updates.</p><a class="btn btn-primary" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-track')).show();document.getElementById('tracking').focus()">Track a shipment</a></div>
+  <div class="col-lg-6"><div class="tile"><h3 class="h4">What your tracking page includes</h3><ul class="mb-0 ps-3"><li class="mb-2">Current shipment status and last update time</li><li class="mb-2">A delivery progress timeline</li><li class="mb-2">Courier and destination markers when coordinates are available</li><li>Clear guidance if a parcel is on hold</li></ul></div></div>
+</div></div></section>
+
+<section id="faq" style="background:var(--mist)"><div class="container"><p class="eyebrow">Helpful details</p><h2 class="mb-4">Frequently asked questions</h2><div class="row g-5">
+  <div class="col-lg-7">
+    <details class="border-bottom py-3"><summary class="fw-bold">How do I track an international shipment?</summary><p class="mt-2 mb-0">Enter the tracking number from your shipment confirmation in the Track tab. The tracking page shows the shipment status and map when location coordinates are available.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">Which countries can you deliver to?</summary><p class="mt-2 mb-0">Share the destination country and shipment details with our team. We’ll confirm whether service is available for that route and explain the options.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">Why can’t I see a courier on the map?</summary><p class="mt-2 mb-0">The courier marker appears when the shipment is out for delivery and courier coordinates have been recorded. The map refreshes periodically, but it can only show locations that have been supplied.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">What does “On Hold” mean?</summary><p class="mt-2 mb-0">The shipment is temporarily paused. Contact our team using the details below for help with the next steps.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">How do I request a quote or collection?</summary><p class="mt-2 mb-0">Use the quote or pickup tab above to email your origin, destination, and timing. A request is not confirmed until our team replies.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">What items can you carry?</summary><p class="mt-2 mb-0">Tell us what the parcel contains, along with its approximate size and weight. We’ll confirm whether it can be accepted before you book.</p></details>
+  </div>
+  <aside class="col-lg-5"><div class="contact-panel"><h3 class="h4">Need a hand?</h3><p>Tell us your tracking number or delivery requirements and our team can help with the next step.</p><p class="mb-2">Call <a class="link-light" href="tel:+15550100200">+1 555 010 0200</a></p><p class="mb-0">Email <a class="link-light" href="mailto:hello@example.com">hello@example.com</a></p></div></aside>
+</div></div></section>
+
+<footer id="contact" class="py-5">
+  <div class="container">
+    <h2 class="h3">Arrange an international shipment</h2>
+    <p class="mb-1">Call <a class="link-light" href="tel:+15550100200">+1 555 010 0200</a></p>
+    <p class="mb-4">Email <a class="link-light" href="mailto:hello@example.com">hello@example.com</a></p>
+    <small>© 2026 Global Express Flight</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

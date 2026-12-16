@@ -1,0 +1,89 @@
+{% if shipment %}
+  <div data-shipment="true" data-status="{{ shipment.status }}" {% if shipment.status != "delivered" %}hx-get="{% url 'status' shipment.number %}" hx-trigger="every 10s" hx-swap="outerHTML"{% endif %}>
+    {% if shipment.status == "hold" %}
+      <div class="status-banner status-hold" role="status">
+        <span class="status-kicker">Action needed</span>
+        <h2 class="h5 mb-1">Shipment on hold</h2>
+        <p class="mb-0">Your parcel is temporarily paused. Please contact our team for an update.</p>
+        <a href="mailto:hello@example.com" class="status-action">Contact support</a>
+      </div>
+    {% elif shipment.status == "delivered" %}
+      <div class="status-banner status-delivered" role="status">
+        <span class="status-kicker">Delivery complete</span>
+        <h2 class="h5 mb-1">Your parcel has been delivered</h2>
+        <p class="mb-0">This shipment is complete. Thanks for choosing Global Express Flight.</p>
+      </div>
+    {% elif shipment.status == "out" %}
+      <div class="status-banner status-out" role="status">
+        <span class="status-kicker">On the move</span>
+        <h2 class="h5 mb-1">Out for delivery</h2>
+        <p class="mb-0">Your courier is on the way. The map refreshes every 10 seconds when new coordinates are available.</p>
+      </div>
+    {% elif shipment.status == "collected" %}
+      <div class="status-banner status-collected" role="status">
+        <span class="status-kicker">Shipment received</span>
+        <h2 class="h5 mb-1">Parcel collected</h2>
+        <p class="mb-0">Your parcel has been picked up and is getting ready for its journey.</p>
+      </div>
+    {% else %}
+      <div class="status-banner status-depot" role="status">
+        <span class="status-kicker">In our network</span>
+        <h2 class="h5 mb-1">At the depot</h2>
+        <p class="mb-0">Your parcel is at our depot and will be prepared for delivery.</p>
+      </div>
+    {% endif %}
+
+    <div class="shipment-reference">
+      <span class="detail-label">Tracking number</span>
+      <strong>{{ shipment.number }}</strong>
+      <span class="detail-label mt-3">Recipient</span>
+      <strong>{{ shipment.recipient }}</strong>
+      {% if shipment.delivery_location %}
+        <span class="detail-label mt-3">Delivery destination</span>
+        <strong>{{ shipment.delivery_location }}</strong>
+      {% endif %}
+      {% if shipment.updated %}
+        <span class="detail-label mt-3">Last updated</span>
+        <time datetime="{{ shipment.updated|date:'c' }}">{{ shipment.updated|date:"j M Y, H:i" }}</time>
+      {% endif %}
+    </div>
+
+    {% if shipment.status != "hold" %}
+      <div class="progress-heading">
+        <h3 class="h6 mb-0">Delivery progress</h3>
+        {% if shipment.status == "delivered" %}<span>Complete</span>
+        {% elif shipment.status == "out" %}<span>Almost there</span>
+        {% elif shipment.status == "depot" %}<span>In progress</span>
+        {% else %}<span>Started</span>{% endif %}
+      </div>
+      <ol class="shipment-progress" aria-label="Delivery progress">
+        <li class="{% if shipment.status == 'collected' or shipment.status == 'depot' or shipment.status == 'out' or shipment.status == 'delivered' %}is-complete{% endif %}{% if shipment.status == 'collected' %} is-current{% endif %}">
+          <span class="progress-dot" aria-hidden="true"></span><span>Collected</span>
+        </li>
+        <li class="{% if shipment.status == 'depot' or shipment.status == 'out' or shipment.status == 'delivered' %}is-complete{% endif %}{% if shipment.status == 'depot' %} is-current{% endif %}">
+          <span class="progress-dot" aria-hidden="true"></span><span>At the depot</span>
+        </li>
+        <li class="{% if shipment.status == 'out' or shipment.status == 'delivered' %}is-complete{% endif %}{% if shipment.status == 'out' %} is-current{% endif %}">
+          <span class="progress-dot" aria-hidden="true"></span><span>Out for delivery</span>
+        </li>
+        <li class="{% if shipment.status == 'delivered' %}is-complete is-current{% endif %}">
+          <span class="progress-dot" aria-hidden="true"></span><span>Delivered</span>
+        </li>
+      </ol>
+    {% else %}
+      <div class="hold-progress">
+        <strong>What happens next?</strong>
+        <p class="mb-0">We’ll update this page when the shipment status changes. Contact support if you need help.</p>
+      </div>
+    {% endif %}
+
+    {% if shipment.status == "out" and shipment.latitude is not None and shipment.longitude is not None %}
+      <span id="position" data-lat="{{ shipment.latitude|stringformat:'f' }}" data-lng="{{ shipment.longitude|stringformat:'f' }}" data-label="Courier location"></span>
+    {% endif %}
+    {% if shipment.delivery_latitude is not None and shipment.delivery_longitude is not None %}
+      <span id="delivery-location" data-lat="{{ shipment.delivery_latitude|stringformat:'f' }}" data-lng="{{ shipment.delivery_longitude|stringformat:'f' }}" data-label="{{ shipment.delivery_location|default:'Delivery location' }}"></span>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="alert alert-warning mt-3 mb-0">We couldn’t find that tracking number.</div>
+{% endif %}

@@ -44,6 +44,8 @@ for _host in filter(None, [os.environ.get('RAILWAY_PUBLIC_DOMAIN'), os.environ.g
     CSRF_TRUSTED_ORIGINS.append(f"https://{_host}")
 ALLOWED_HOSTS += [h for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h]
 CSRF_TRUSTED_ORIGINS += [o for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o]
+# OpenStreetMap tile servers refuse requests with no Referer ("Access blocked").
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Application definition

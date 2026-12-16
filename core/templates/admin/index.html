@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block title %}Dashboard | {{ site_title }}{% endblock %}
+
+{% block content %}
+  <div class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 mb-6">
+    {% for kpi in kpis %}
+      {% component "unfold/components/card.html" with class="p-6" %}
+        <div class="text-sm text-font-subtle-light dark:text-font-subtle-dark">{{ kpi.title }}</div>
+        <div class="text-3xl font-semibold mt-1">{{ kpi.value }}</div>
+      {% endcomponent %}
+    {% endfor %}
+  </div>
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-3">
+    {% component "unfold/components/card.html" with class="p-6" title="Shipments by status" %}
+      {% for row in breakdown %}
+        <div class="mb-4">
+          <div class="flex justify-between text-sm mb-1"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+          <div class="h-2 rounded-full bg-base-100 dark:bg-base-800">
+            <div class="h-2 rounded-full bg-primary-600" style="width: {{ row.pct }}%"></div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endcomponent %}
+
+    <div class="xl:col-span-2">
+      {% component "unfold/components/card.html" with class="p-6" title="Recently updated" %}
+        <table class="w-full text-sm">
+          <thead><tr class="text-left text-font-subtle-light dark:text-font-subtle-dark">
+            <th class="pb-2">Number</th><th class="pb-2">Recipient</th><th class="pb-2">Status</th>
+          </tr></thead>
+          <tbody>
+            {% for s in recent %}
+              <tr class="border-t border-base-200 dark:border-base-800">
+                <td class="py-2"><a class="text-primary-600 dark:text-primary-500" href="{% url 'admin:core_shipment_change' s.pk %}">{{ s.number }}</a></td>
+                <td>{{ s.recipient }}</td><td>{{ s.get_status_display }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3" class="py-4 text-font-subtle-light">No shipments yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endcomponent %}
+    </div>
+  </div>
+{% endblock %}

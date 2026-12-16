@@ -1,4 +1,4 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin, UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group, User
 from django.db.models import Count
@@ -26,15 +26,31 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
 
 @admin.register(Shipment)
 class ShipmentAdmin(ModelAdmin):
-    fields = (
-        "number", "recipient", "status", "delivery_location",
-        "latitude", "longitude", "delivery_latitude", "delivery_longitude",
+    fieldsets = (
+        ("Shipment", {"fields": ("number", "status", "service", "estimated_delivery")}),
+        ("Sender and pickup", {"fields": ("sender", "origin_location")}),
+        ("Recipient", {"fields": ("recipient", "recipient_phone", "recipient_email", "delivery_location")}),
+        ("Parcel", {"fields": (
+            "description", "pieces", "weight_kg", ("length_cm", "width_cm", "height_cm"),
+            "declared_value", "fragile", "signature_required", "special_instructions",
+        )}),
+        ("Live position", {"fields": ("current_location",)}),
     )
     readonly_fields = ("number",)
-    list_display = ("number", "recipient", "delivery_location", "show_status", "updated")
-    list_filter = ("status",)
-    search_fields = ("number", "recipient", "delivery_location")
+    list_display = ("number", "recipient", "delivery_location", "weight_kg", "service", "show_status", "updated")
+    list_filter = ("status", "service")
+    search_fields = ("number", "recipient", "sender", "description", "delivery_location")
     list_per_page = 25
+
+    def save_model(self, request, obj, form, change):
+        failed = obj.sync_coordinates()
+        super().save_model(request, obj, form, change)
+        for name in failed:
+            self.message_user(
+                request,
+                f"Couldn't find \"{name}\" on the map. Try a fuller address or a nearby landmark.",
+                messages.WARNING,
+            )
 
     @display(
         description="Status",

@@ -42,6 +42,20 @@
         <span class="detail-label mt-3">Delivery destination</span>
         <strong>{{ shipment.delivery_location }}</strong>
       {% endif %}
+      {% if shipment.description %}
+        <span class="detail-label mt-3">Item</span>
+        <strong>{{ shipment.description }}{% if shipment.pieces > 1 %} ({{ shipment.pieces }} pieces){% endif %}</strong>
+      {% endif %}
+      {% if shipment.weight_kg %}
+        <span class="detail-label mt-3">Weight</span>
+        <strong>{{ shipment.weight_kg|floatformat:"-2" }} kg</strong>
+      {% endif %}
+      <span class="detail-label mt-3">Service</span>
+      <strong>{{ shipment.get_service_display }}{% if shipment.fragile %} · Fragile{% endif %}</strong>
+      {% if shipment.estimated_delivery %}
+        <span class="detail-label mt-3">Estimated delivery</span>
+        <strong>{{ shipment.estimated_delivery|date:"j M Y" }}</strong>
+      {% endif %}
       {% if shipment.updated %}
         <span class="detail-label mt-3">Last updated</span>
         <time datetime="{{ shipment.updated|date:'c' }}">{{ shipment.updated|date:"j M Y, H:i" }}</time>

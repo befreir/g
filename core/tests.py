@@ -25,8 +25,8 @@ class TrackingTests(TestCase):
         self.assertContains(response, 'src="/static/core/images/parcel-delivery.jpg"')
         self.assertContains(response, 'src="/static/core/images/cargo-ship.jpg"')
         self.assertContains(response, 'src="/static/core/images/courier-handoff.jpg"')
-        self.assertContains(response, "Representative stock photography")
-        self.assertContains(response, "unsplash.com/@rosebox")
+        self.assertNotContains(response, "Representative stock photography")
+        self.assertNotContains(response, "unsplash.com/@rosebox")
         self.assertContains(response, "Prices and availability depend on the route")
         self.assertNotContains(response, "Sample review")
         self.assertNotContains(response, "Estimated price:")
@@ -146,12 +146,19 @@ class TrackingTests(TestCase):
 
 
 class DeliveryLocationTests(TestCase):
-    def test_admin_exposes_manual_courier_and_destination_coordinates(self):
+    def test_admin_takes_place_names_not_coordinates(self):
         request = RequestFactory().get("/admin/core/shipment/add/")
-        form_class = ShipmentAdmin(Shipment, admin.site).get_form(request)
-        form = form_class()
+        form = ShipmentAdmin(Shipment, admin.site).get_form(request)()
 
-        self.assertIn("latitude", form.fields)
-        self.assertIn("longitude", form.fields)
-        self.assertIn("delivery_latitude", form.fields)
-        self.assertIn("delivery_longitude", form.fields)
+        for name in ("latitude", "longitude", "delivery_latitude", "delivery_longitude"):
+            self.assertNotIn(name, form.fields)
+        for name in ("delivery_location", "current_location", "description", "weight_kg", "pieces"):
+            self.assertIn(name, form.fields)
+
+    def test_parcel_details_show_on_tracking_page(self):
+        Shipment.objects.create(
+            number="GEPARCEL1", recipient="R", description="Laptop", weight_kg="2.50", pieces=2
+        )
+        response = self.client.get("/track/GEPARCEL1/")
+        self.assertContains(response, "Laptop (2 pieces)")
+        self.assertContains(response, "2.50 kg")

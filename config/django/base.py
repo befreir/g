@@ -35,6 +35,10 @@ DEBUG = os.environ.get('DEBUG', '' if os.environ.get('RAILWAY_ENVIRONMENT') else
 ALLOWED_HOSTS = ['superior-gumball-saloon.ngrok-free.dev', 'localhost', '127.0.0.1']
 CSRF_TRUSTED_ORIGINS = ["https://superior-gumball-saloon.ngrok-free.dev"]
 
+# Any Railway-generated domain, plus the host Railway's healthchecks use.
+ALLOWED_HOSTS += ['.up.railway.app', '.railway.internal', 'healthcheck.railway.app']
+CSRF_TRUSTED_ORIGINS += ['https://*.up.railway.app']
+
 for _host in filter(None, [os.environ.get('RAILWAY_PUBLIC_DOMAIN'), os.environ.get('RAILWAY_PRIVATE_DOMAIN')]):
     ALLOWED_HOSTS.append(_host)
     CSRF_TRUSTED_ORIGINS.append(f"https://{_host}")

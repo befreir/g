@@ -26,11 +26,20 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
 
 @admin.register(Shipment)
 class ShipmentAdmin(ModelAdmin):
-    fields = ("number", "recipient", "status", "delivery_location", "current_location")
+    fieldsets = (
+        ("Shipment", {"fields": ("number", "status", "service", "estimated_delivery")}),
+        ("Sender and pickup", {"fields": ("sender", "origin_location")}),
+        ("Recipient", {"fields": ("recipient", "recipient_phone", "recipient_email", "delivery_location")}),
+        ("Parcel", {"fields": (
+            "description", "pieces", "weight_kg", ("length_cm", "width_cm", "height_cm"),
+            "declared_value", "fragile", "signature_required", "special_instructions",
+        )}),
+        ("Live position", {"fields": ("current_location",)}),
+    )
     readonly_fields = ("number",)
-    list_display = ("number", "recipient", "delivery_location", "show_status", "updated")
-    list_filter = ("status",)
-    search_fields = ("number", "recipient", "delivery_location")
+    list_display = ("number", "recipient", "delivery_location", "weight_kg", "service", "show_status", "updated")
+    list_filter = ("status", "service")
+    search_fields = ("number", "recipient", "sender", "description", "delivery_location")
     list_per_page = 25
 
     def save_model(self, request, obj, form, change):

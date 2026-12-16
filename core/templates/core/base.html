@@ -46,9 +46,6 @@
     details[open] summary{color:var(--blue)}
     .hero-photo{display:block;width:100%;height:clamp(230px,34vw,390px);object-fit:cover;object-position:center 56%;border-radius:22px;box-shadow:0 20px 50px rgba(5,15,55,.28)}
     .service-photo{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:1.25rem}
-    .photo-note{font-size:.8rem;color:#6b7488;margin-top:.6rem}
-    .photo-credit{display:block;margin:-.9rem 0 1rem;color:#737d91;font-size:.72rem}
-    .photo-credit a{color:inherit}
 </style>
 
 </head>
@@ -72,14 +69,13 @@
       <div class="col-lg-7">
         <p class="eyebrow text-white-50 mb-3">International courier service for people and businesses</p>
         <h1>Your world, delivered.</h1>
-        <p class="lead mt-3 col-lg-10">Send documents and parcels across borders with international courier options, collection coordination, and shipment tracking from dispatch to delivery.</p>
+        <p class="lead mt-3 col-lg-10">Send documents and parcels across borders with reliable international courier options, coordinated collection, and shipment tracking from dispatch to delivery.</p>
         <div class="d-flex flex-wrap gap-3 mt-4">
           <a class="btn btn-sun" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-rates')).show()">Plan an international shipment</a>
           <a class="btn btn-outline-light" href="#services">Explore shipping options</a>
         </div>
         <ul class="hero-points"><li>Cross-border parcel delivery</li><li>Collection and delivery coordination</li><li>Shipment status updates</li></ul>
         <img class="hero-photo mt-4" src="{% static 'core/images/courier-on-route.jpg' %}" width="1400" height="2100" fetchpriority="high" decoding="async" alt="Courier loading parcels into a delivery van">
-        <p class="photo-note text-white-50">Representative stock photography, not a depiction of our fleet. Photo by <a class="link-light" href="https://unsplash.com/@kazem_hu" target="_blank" rel="noopener noreferrer">KAZEM HUSSEIN</a>.</p>
       </div>
       <div class="col-lg-5">
         <div class="label" id="quote">
@@ -114,11 +110,11 @@
   <div class="container">
     <p class="eyebrow">International shipping options</p>
     <h2 class="mb-3">A route for every shipment.</h2>
-    <p class="col-lg-8 text-secondary mb-4">From important documents to business parcels, share your origin, destination, and timing. We’ll help confirm the available service for your route.</p>
+    <p class="col-lg-8 text-secondary mb-4">From important documents to business parcels, tell us the origin, destination, and timing. We’ll confirm the best service for your route.</p>
     <div class="row g-4">
-      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/parcel-delivery.jpg' %}" width="900" height="1125" loading="lazy" decoding="async" alt="A parcel being handed from courier to recipient"><small class="photo-credit">Photo by <a href="https://unsplash.com/@rosebox" target="_blank" rel="noopener noreferrer">RoseBox</a></small><span class="feature-icon" aria-hidden="true">↗</span><h3 class="h4">International parcels</h3><p class="mb-0">Send personal packages across borders. Share the destination and shipment details so we can confirm the options for your route.</p></article></div>
-      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/cargo-ship.jpg' %}" width="1400" height="933" loading="lazy" decoding="async" alt="A cargo ship loaded with containers at an international port"><small class="photo-credit">Representative stock photography via <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</small><span class="feature-icon" aria-hidden="true">→</span><h3 class="h4">Global shipping</h3><p class="mb-0">We’ll discuss suitable shipping options for your destination, shipment size, and preferred timing.</p></article></div>
-      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/courier-handoff.jpg' %}" width="900" height="1350" loading="lazy" decoding="async" alt="A courier carrying parcels along a city street"><small class="photo-credit">Photo by <a href="https://unsplash.com/@handywicaksono" target="_blank" rel="noopener noreferrer">Handy Wicaksono</a></small><span class="feature-icon" aria-hidden="true">↻</span><h3 class="h4">Business deliveries</h3><p class="mb-0">Discuss recurring shipments, collection patterns, and delivery needs for your team or customers.</p></article></div>
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/parcel-delivery.jpg' %}" width="900" height="1125" loading="lazy" decoding="async" alt="A parcel being handed from courier to recipient"><span class="feature-icon" aria-hidden="true">↗</span><h3 class="h4">International parcels</h3><p class="mb-0">Send personal packages across borders. Tell us where it’s going and what’s inside, and we’ll confirm the options for your route.</p></article></div>
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/cargo-ship.jpg' %}" width="1400" height="933" loading="lazy" decoding="async" alt="A cargo ship loaded with containers at an international port"><span class="feature-icon" aria-hidden="true">→</span><h3 class="h4">Global shipping</h3><p class="mb-0">Moving something larger? Tell us the destination, size, and timing, and we’ll recommend a suitable shipping option.</p></article></div>
+      <div class="col-md-4"><article class="tile"><img class="service-photo" src="{% static 'core/images/courier-handoff.jpg' %}" width="900" height="1350" loading="lazy" decoding="async" alt="A courier carrying parcels along a city street"><span class="feature-icon" aria-hidden="true">↻</span><h3 class="h4">Business deliveries</h3><p class="mb-0">Regular shipments, scheduled collections, and dependable delivery for your team or your customers.</p></article></div>
     </div>
     <a class="btn btn-outline-primary mt-4" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-rates')).show()">Ask about international shipping</a>
   </div>
@@ -127,11 +123,11 @@
 <section style="background:var(--mist)" id="how-it-works"><div class="container"><p class="eyebrow">A clear process</p><h2 class="mb-3">From request to delivery.</h2><p class="col-lg-8 text-secondary mb-4">Here’s what to expect when arranging an international shipment with Global Express Flight.</p><div class="row g-4">
   <div class="col-md-4"><article class="tile"><span class="num">1</span><h3 class="h5">Share the route</h3><p class="mb-0">Tell us what you’re sending, its origin and destination countries, and your preferred timing. We’ll confirm availability and pricing.</p></article></div>
   <div class="col-md-4"><article class="tile"><span class="num">2</span><h3 class="h5">Prepare your shipment</h3><p class="mb-0">Pack it securely and provide accurate shipment details. We’ll advise on the information needed for your confirmed route.</p></article></div>
-  <div class="col-md-4"><article class="tile"><span class="num">3</span><h3 class="h5">Follow its progress</h3><p class="mb-0">Use your tracking number to check shipment status. Courier map updates appear when location coordinates are available.</p></article></div>
+  <div class="col-md-4"><article class="tile"><span class="num">3</span><h3 class="h5">Follow its progress</h3><p class="mb-0">Use your tracking number to check your shipment’s status. Once it’s out for delivery, you can follow the courier on the map.</p></article></div>
 </div></div></section>
 
 <section id="tracking-info"><div class="container"><div class="row align-items-center g-5">
-  <div class="col-lg-6"><p class="eyebrow">Shipment visibility</p><h2>Know where things stand.</h2><p class="text-secondary">Follow your shipment from collection through the delivery network to its destination. When a courier location is available, the tracking page places it on the map alongside the destination.</p><p class="text-secondary mb-4">Location refreshes show the latest coordinates recorded for that shipment; they don’t predict movement between updates.</p><a class="btn btn-primary" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-track')).show();document.getElementById('tracking').focus()">Track a shipment</a></div>
+  <div class="col-lg-6"><p class="eyebrow">Shipment visibility</p><h2>Know where things stand.</h2><p class="text-secondary">Follow your shipment from collection through the delivery network to its destination. When a courier location is available, the tracking page places it on the map alongside the destination.</p><p class="text-secondary mb-4">The map shows the most recently recorded location and refreshes automatically; it doesn’t predict movement between updates.</p><a class="btn btn-primary" href="#quote" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('t-track')).show();document.getElementById('tracking').focus()">Track a shipment</a></div>
   <div class="col-lg-6"><div class="tile"><h3 class="h4">What your tracking page includes</h3><ul class="mb-0 ps-3"><li class="mb-2">Current shipment status and last update time</li><li class="mb-2">A delivery progress timeline</li><li class="mb-2">Courier and destination markers when coordinates are available</li><li>Clear guidance if a parcel is on hold</li></ul></div></div>
 </div></div></section>
 
@@ -140,7 +136,7 @@
     <details class="border-bottom py-3"><summary class="fw-bold">How do I track an international shipment?</summary><p class="mt-2 mb-0">Enter the tracking number from your shipment confirmation in the Track tab. The tracking page shows the shipment status and map when location coordinates are available.</p></details>
     <details class="border-bottom py-3"><summary class="fw-bold">Which countries can you deliver to?</summary><p class="mt-2 mb-0">Share the destination country and shipment details with our team. We’ll confirm whether service is available for that route and explain the options.</p></details>
     <details class="border-bottom py-3"><summary class="fw-bold">Why can’t I see a courier on the map?</summary><p class="mt-2 mb-0">The courier marker appears when the shipment is out for delivery and courier coordinates have been recorded. The map refreshes periodically, but it can only show locations that have been supplied.</p></details>
-    <details class="border-bottom py-3"><summary class="fw-bold">What does “On Hold” mean?</summary><p class="mt-2 mb-0">The shipment is temporarily paused. Contact our team using the details below for help with the next steps.</p></details>
+    <details class="border-bottom py-3"><summary class="fw-bold">What does “On Hold” mean?</summary><p class="mt-2 mb-0">The shipment is temporarily paused. Contact our team using the details on this page and we’ll help with the next steps.</p></details>
     <details class="border-bottom py-3"><summary class="fw-bold">How do I request a quote or collection?</summary><p class="mt-2 mb-0">Use the quote or pickup tab above to email your origin, destination, and timing. A request is not confirmed until our team replies.</p></details>
     <details class="border-bottom py-3"><summary class="fw-bold">What items can you carry?</summary><p class="mt-2 mb-0">Tell us what the parcel contains, along with its approximate size and weight. We’ll confirm whether it can be accepted before you book.</p></details>
   </div>

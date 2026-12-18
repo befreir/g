@@ -1,11 +1,18 @@
 {% if shipment %}
-  <div data-shipment="true" data-status="{{ shipment.status }}" {% if shipment.status != "delivered" %}hx-get="{% url 'status' shipment.number %}" hx-trigger="every 10s" hx-swap="outerHTML"{% endif %}>
+  <div data-shipment="true" data-status="{{ shipment.status }}" {% if shipment.status != "delivered" and shipment.status != "returned" %}hx-get="{% url 'status' shipment.number %}" hx-trigger="every 10s" hx-swap="outerHTML"{% endif %}>
     {% if shipment.status == "hold" %}
       <div class="status-banner status-hold" role="status">
         <span class="status-kicker">Action needed</span>
         <h2 class="h5 mb-1">Shipment on hold</h2>
         <p class="mb-0">Your parcel is temporarily paused. Please contact our team for an update.</p>
-        <a href="mailto:globalexpresssflight@gmail.com" class="status-action">Contact support</a>
+        <a href="mailto:support@globalexpressflight.com" class="status-action">Contact support</a>
+      </div>
+    {% elif shipment.status == "returned" %}
+      <div class="status-banner status-hold" role="status">
+        <span class="status-kicker">Returned</span>
+        <h2 class="h5 mb-1">Shipment returned</h2>
+        <p class="mb-0">This parcel has been returned. Please contact our team for details.</p>
+        <a href="mailto:support@globalexpressflight.com" class="status-action">Contact support</a>
       </div>
     {% elif shipment.status == "delivered" %}
       <div class="status-banner status-delivered" role="status">
@@ -62,7 +69,7 @@
       {% endif %}
     </div>
 
-    {% if shipment.status != "hold" %}
+    {% if shipment.status != "hold" and shipment.status != "returned" %}
       <div class="progress-heading">
         <h3 class="h6 mb-0">Delivery progress</h3>
         {% if shipment.status == "delivered" %}<span>Complete</span>

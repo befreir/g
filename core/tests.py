@@ -95,6 +95,7 @@ class TrackingTests(TestCase):
             Shipment.Status.OUT: "Out for delivery",
             Shipment.Status.DELIVERED: "Your parcel has been delivered",
             Shipment.Status.HOLD: "Shipment on hold",
+            Shipment.Status.RETURNED: "Shipment returned",
         }
         numbers = {
             Shipment.Status.COLLECTED: "GECOLLECTD",
@@ -102,6 +103,7 @@ class TrackingTests(TestCase):
             Shipment.Status.OUT: "GEOUT0000",
             Shipment.Status.DELIVERED: "GEDELIVERD",
             Shipment.Status.HOLD: "GEHOLD000",
+            Shipment.Status.RETURNED: "GERETURN0",
         }
         map_headings = {
             Shipment.Status.COLLECTED: "Delivery map",
@@ -109,6 +111,7 @@ class TrackingTests(TestCase):
             Shipment.Status.OUT: "Courier location",
             Shipment.Status.DELIVERED: "Delivery destination",
             Shipment.Status.HOLD: "Shipment location",
+            Shipment.Status.RETURNED: "Shipment location",
         }
         for status, message in messages.items():
             with self.subTest(status=status):
@@ -121,7 +124,7 @@ class TrackingTests(TestCase):
 
                 self.assertContains(response, message)
                 self.assertContains(response, map_headings[status])
-                if status == Shipment.Status.HOLD:
+                if status in (Shipment.Status.HOLD, Shipment.Status.RETURNED):
                     self.assertContains(response, "Contact support")
                     self.assertNotContains(response, "Delivery progress")
                 elif status == Shipment.Status.DELIVERED:

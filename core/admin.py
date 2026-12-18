@@ -61,6 +61,7 @@ class ShipmentAdmin(ModelAdmin):
             Shipment.Status.OUT: "info",
             Shipment.Status.DELIVERED: "success",
             Shipment.Status.HOLD: "danger",
+            Shipment.Status.RETURNED: "danger",
         },
     )
     def show_status(self, obj):
@@ -76,6 +77,7 @@ def dashboard_callback(request, context):
             {"title": "Out for delivery", "value": counts.get("out", 0)},
             {"title": "Delivered", "value": counts.get("delivered", 0)},
             {"title": "On hold", "value": counts.get("hold", 0)},
+            {"title": "Returned", "value": counts.get("returned", 0)},
         ],
         "breakdown": [
             {

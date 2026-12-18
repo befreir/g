@@ -73,7 +73,7 @@
           <h2 class="h4 mb-0" id="map-heading">
             {% if shipment.status == "out" %}Courier location
             {% elif shipment.status == "delivered" %}Delivery destination
-            {% elif shipment.status == "hold" %}Shipment location
+            {% elif shipment.status == "hold" or shipment.status == "returned" %}Shipment location
             {% else %}Delivery map{% endif %}
           </h2>
           <p class="small text-secondary mb-0" id="map-status" aria-live="polite">Loading map…</p>
@@ -175,6 +175,10 @@
           mapStatus.textContent = delivery
             ? 'Shipment on hold · destination shown'
             : 'Shipment on hold · no map coordinates available';
+        } else if (status === 'returned') {
+          mapStatus.textContent = delivery
+            ? 'Shipment returned · destination shown'
+            : 'Shipment returned · no map coordinates available';
         } else if (status === 'delivered') {
           mapStatus.textContent = delivery
             ? 'Delivered · destination shown'

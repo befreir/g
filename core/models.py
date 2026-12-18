@@ -15,6 +15,7 @@ class Shipment(models.Model):
         OUT = "out", "Out for delivery"
         DELIVERED = "delivered", "Delivered"
         HOLD = "hold", "On Hold"
+        RETURNED = "returned", "Returned"
 
     class Service(models.TextChoices):
         STANDARD = "standard", "Standard"
